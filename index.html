@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - Empowering Communities, Changing Lives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --secondary: #0891b2;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --light-bg: #f0fdf4;
+            --border: #e5e7eb;
+        }
+
+        body.dark-mode {
+            --bg: #1f2937;
+            --text: #f9fafb;
+            --light-bg: #064e3b;
+            --border: #374151;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,133.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideIn 0.8s ease;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button.secondary {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section.alt {
+            background-color: var(--light-bg);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Mission Section */
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .mission-text h3 {
+            margin-top: 1.5rem;
+        }
+
+        .mission-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .value-card strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .mission-image {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            height: 350px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        .program-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-card h3 {
+            margin-top: 0;
+        }
+
+        .program-card p {
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        /* Impact Section */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Donation Section */
+        .donation-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .donation-container h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .donation-amounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .donation-btn {
+            background: white;
+            color: var(--primary);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .donation-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Get Involved Section */
+        .get-involved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .involvement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .involvement-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.1);
+        }
+
+        .involvement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .involvement-card h3 {
+            margin-top: 0;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .team-member h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .mission-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-values {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .donation-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">🤝 Hope Foundation</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('home')">Home</a></li>
+                <li><a onclick="scrollToSection('mission')">Mission</a></li>
+                <li><a onclick="scrollToSection('programs')">Programs</a></li>
+                <li><a onclick="scrollToSection('impact')">Impact</a></li>
+                <li><a onclick="scrollToSection('get-involved')">Get Involved</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Empowering Communities, Changing Lives</h1>
+            <p>Together, we're building a better future through education, healthcare, and sustainable development for underprivileged communities</p>
+            <button class="cta-button" onclick="scrollToSection('get-involved')">Get Involved Today</button>
+            <button class="cta-button secondary" onclick="scrollToSection('donation')">Make a Donation</button>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="alt">
+        <h2>Our Mission & Vision</h2>
+        <div class="mission-content">
+            <div class="mission-text">
+                <h3>Who We Are</h3>
+                <p><strong>Hope Foundation</strong> is a registered non-profit organization dedicated to creating sustainable positive change in underserved communities.</p>
+                
+                <h3 style="margin-top: 1.5rem;">Our Mission</h3>
+                <p>To empower marginalized communities through quality education, healthcare access, and sustainable livelihood programs.</p>
+
+                <h3>Our Vision</h3>
+                <p>A world where every individual has the opportunity to achieve their full potential, regardless of their socioeconomic background.</p>
+
+                <div class="mission-values">
+                    <div class="value-card">
+                        <strong>🎯 Integrity</strong>
+                        <p>Transparent and ethical practices in all our work</p>
+                    </div>
+                    <div class="value-card">
+                        <strong>💪 Empowerment</strong>
+                        <p>Supporting self-reliance and community ownership</p>
+                    </div>
+                    <div class="value-card">
+                        <strong>🤝 Collaboration</strong>
+                        <p>Working together with partners and communities</p>
+                    </div>
+                    <div class="value-card">
+                        <strong>♻️ Sustainability</strong>
+                        <p>Creating long-term lasting impact</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-image">
+                🌍
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <h2>Our Programs</h2>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">📚</div>
+                <h3>Quality Education</h3>
+                <p>Providing access to quality education for underprivileged children through scholarships, learning centers, and teacher training programs.</p>
+                <p><span class="stat-badge">5,000+ Students</span> <span class="stat-badge">25 Schools</span></p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">⚕️</div>
+                <h3>Healthcare Initiative</h3>
+                <p>Free medical camps, health awareness programs, and emergency medical assistance for those who cannot afford proper healthcare.</p>
+                <p><span class="stat-badge">10,000+ Lives</span> <span class="stat-badge">50 Camps/Year</span></p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">👨‍💼</div>
+                <h3>Skill Development</h3>
+                <p>Vocational training and entrepreneurship programs to help youth gain marketable skills and achieve financial independence.</p>
+                <p><span class="stat-badge">2,000+ Trained</span> <span class="stat-badge">80% Employed</span></p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🌱</div>
+                <h3>Environmental Conservation</h3>
+                <p>Tree plantation drives, water conservation, and sustainability projects for environmental protection and climate action.</p>
+                <p><span class="stat-badge">100K+ Trees</span> <span class="stat-badge">15 Projects</span></p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">👧</div>
+                <h3>Women Empowerment</h3>
+                <p>Programs focused on education, economic independence, and social support for women and girls in rural areas.</p>
+                <p><span class="stat-badge">3,000+ Women</span> <span class="stat-badge">20 Groups</span></p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🏠</div>
+                <h3>Housing & Basic Needs</h3>
+                <p>Providing shelter, clean water, sanitation facilities, and essential support to homeless and underprivileged families.</p>
+                <p><span class="stat-badge">500+ Homes</span> <span class="stat-badge">1,000+ Families</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="alt">
+        <h2>Our Impact</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-number">50K+</div>
+                <div class="impact-label">Lives Touched</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">10+</div>
+                <div class="impact-label">Years of Service</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">25</div>
+                <div class="impact-label">Districts Covered</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">₹500M+</div>
+                <div class="impact-label">Value Delivered</div>
+            </div>
+        </div>
+        <div id="donation" class="donation-container">
+            <h3>Make a Difference Today</h3>
+            <p>Your contribution can transform lives and create lasting change in communities that need it most.</p>
+            <div class="donation-amounts">
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">₹500</button>
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">₹1,000</button>
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">₹2,500</button>
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">₹5,000</button>
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">₹10,000</button>
+                <button class="donation-btn" onclick="alert('Thank you! Redirecting to donation portal...')">Custom</button>
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 1rem;">✅ All donations are tax-deductible | 🔒 100% Secure | 💙 Your trust, Our responsibility</p>
+        </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section id="get-involved">
+        <h2>Get Involved With Us</h2>
+        <div class="get-involved-grid">
+            <div class="involvement-card">
+                <div class="involvement-icon">💰</div>
+                <h3>Donate</h3>
+                <p>Make a monetary contribution to support our programs and help us reach more communities in need.</p>
+                <button class="cta-button" onclick="scrollToSection('donation')">Donate Now</button>
+            </div>
+            <div class="involvement-card">
+                <div class="involvement-icon">🙋</div>
+                <h3>Volunteer</h3>
+                <p>Give your time and skills. Volunteers are the heart of our organization. Join our dedicated team today.</p>
+                <button class="cta-button" onclick="alert('Volunteer Form: Coming Soon! Contact us for details.')">Become a Volunteer</button>
+            </div>
+            <div class="involvement-card">
+                <div class="involvement-icon">🤝</div>
+                <h3>Partner With Us</h3>
+                <p>Collaborate with us as a corporate partner, sponsor, or organization to create larger impact together.</p>
+                <button class="cta-button" onclick="scrollToSection('contact')">Partner With Us</button>
+            </div>
+            <div class="involvement-card">
+                <div class="involvement-icon">📢</div>
+                <h3>Spread the Word</h3>
+                <p>Help us reach more people by sharing our mission on social media and telling others about our work.</p>
+                <button class="cta-button" onclick="alert('Tag @HopeFoundation on LinkedIn, Instagram & Twitter!')">Share Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="alt">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">👨‍💼</div>
+                <h4>Rajesh Kumar</h4>
+                <p><strong>Executive Director</strong></p>
+                <p>20+ years in social development and community work</p>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👩‍💼</div>
+                <h4>Priya Sharma</h4>
+                <p><strong>Programs Manager</strong></p>
+                <p>Expert in education and skill development initiatives</p>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👨‍⚕️</div>
+                <h4>Dr. Amit Patel</h4>
+                <p><strong>Health Coordinator</strong></p>
+                <p>Medical professional dedicated to healthcare access</p>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👩‍💻</div>
+                <h4>Neha Singh</h4>
+                <p><strong>Communications Lead</strong></p>
+                <p>Passionate about storytelling and community engagement</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Address</strong><br>
+                        Hope Foundation Headquarters<br>
+                        456 Community Center, Social Circle<br>
+                        New Delhi, India 110001
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Phone</strong><br>
+                        +91 (11) 4567-8900<br>
+                        +91 9876-543-210 (WhatsApp)
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        info@hopefoundation.org<br>
+                        volunteer@hopefoundation.org
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div>
+                        <strong>Hours</strong><br>
+                        Mon - Fri: 10:00 AM - 6:00 PM<br>
+                        Sat: 10:00 AM - 2:00 PM
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🔗</div>
+                    <div>
+                        <strong>Follow Us</strong><br>
+                        <a href="#" style="color: var(--primary); text-decoration: none;">LinkedIn</a> | 
+                        <a href="#" style="color: var(--primary); text-decoration: none;">Facebook</a> | 
+                        <a href="#" style="color: var(--primary); text-decoration: none;">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Tell us more about your inquiry..."></textarea>
+                </div>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <a href="#mission">Our Mission</a>
+                <a href="#programs">Programs</a>
+                <a href="#impact">Impact</a>
+                <a href="#team">Team</a>
+            </div>
+            <div class="footer-section">
+                <h4>Get Involved</h4>
+                <a href="#get-involved">Donate</a>
+                <a href="#get-involved">Volunteer</a>
+                <a href="#get-involved">Partner</a>
+                <a href="#get-involved">Advocate</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#">Annual Report</a>
+                <a href="#">Impact Stories</a>
+                <a href="#">Blog</a>
+                <a href="#">News</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Careers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hope Foundation. A registered Non-Profit Organization (NGO)</p>
+            <p>❤️ Making a difference, one community at a time | 🤝 Tag us: <strong>@InAmigos Foundation</strong></p>
+            <p>Tax ID: NGO/2024/12345 | Charity Registration: NITI/2024/XYZ</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                button.textContent = '☀️ Light';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                button.textContent = '🌙 Dark';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Form Submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! We will respond within 24 hours.');
+            this.reset();
+        });
+
+        // Load Theme Preference
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️ Light';
+            }
+        });
+    </script>
+</body>
+</html>
